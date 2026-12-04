@@ -1,0 +1,56 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+enum Category { Fiction, Science, History, Rom_com };
+
+struct BookNote {
+    string title;
+    Category cat;
+    int pages;
+};
+
+int findLargest(BookNote* a, int n, Category c) {
+    int best = -1;
+    for (int i = 0; i < n; i++) {
+        if (a[i].cat == c) {
+            if (best == -1 || a[i].pages > a[best].pages) {
+                best = i;
+            }
+        }
+    }
+    return best;
+}
+
+void stats(BookNote* a, int n, int& total, int* shortCount) {
+    total = 0;
+    *shortCount = 0;
+    for (int i = 0; i < n; i++) {
+        total = total + a[i].pages;
+        if (a[i].pages < 150) {
+            *shortCount = *shortCount + 1;
+        }
+    }
+}
+
+int main() {
+    int n = 3;
+    BookNote* a = new BookNote[n];
+
+    a[0].title = "Book1"; a[0].cat = Science; a[0].pages = 200;
+    a[1].title = "Book2"; a[1].cat = Fiction; a[1].pages = 100;
+    a[2].title = "Book3"; a[2].cat = Science; a[2].pages = 300;
+
+    int k = findLargest(a, n, Science);
+    if (k != -1) {
+        cout << a[k].title << " " << a[k].pages << endl;
+    }
+
+    int total, shortCount;
+    stats(a, n, total, &shortCount);
+    cout << "Total: " << total << endl;
+    cout << "Short: " << shortCount << endl;
+
+    delete[] a;
+    return 0;
+}
